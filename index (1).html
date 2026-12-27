@@ -103,9 +103,11 @@ function renderCars(rows){
    <span class="status ${c.status==="available"?"available":"booked"}">  
     ${c.status==="available"?"متوفرة":"محجوزة"}  
    </span>  
-  ${c.status==="available"?`<a class="btn" href="https://wa.me/9647514100193?text=${encodeURIComponent("السلام عليكم، أريد طلب سيارة "+c.name+" من KARAM CAR.")}" target="_blank">اطلب عبر واتساب</a>`:""}</div>  
- </article>`).join(""):'<div class="empty">لا توجد سيارات معروضة حالياً.</div>';  
-}  
+  ${c.status==="available"?`<a class="btn" href="https://wa.me/9647504261022?text=${encodeURIComponent("السلام عليكم، أريد طلب سيارة "+c.name+" من KARAM CAR.")}" target="_blank">اطلب عبر واتساب</a>`:""}<a class="btn" href="https://maps.app.goo.gl/3qWqWhucJs1eKx1d9" target="_blank">
+📍 موقع المحل على خرائط Google
+</a>
+</div>  
+ </article>`).join(""):'<div class="empty">لا توجد سيارات معروضة حالياً.</div>';طلب}  
   
 async function loadCars(){  
  const {data,error}=await db.from("karam_cars").select("*").order("id");  
