@@ -107,7 +107,7 @@ function renderCars(rows){
 📍 موقع المحل على خرائط Google
 </a>
 </div>  
- </article>`).join(""):'<div class="empty">لا توجد سيارات معروضة حالياً.</div>';طلب}  
+ </article>`).join(""):'<div class="empty">لا توجد سيارات معروضة حالياً.</div>';}  
   
 async function loadCars(){  
  const {data,error}=await db.from("karam_cars").select("*").order("id");  
