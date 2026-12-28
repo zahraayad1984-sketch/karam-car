@@ -27,8 +27,8 @@ footer{border-top:1px solid var(--line);text-align:center;padding:25px;color:var
 /* انترو الفيديو المدمج */
 #karam-video-intro{position:fixed;inset:0;z-index:999999;background:#05070c;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .75s ease,visibility .75s ease}
 #karam-video-intro.hide{opacity:0;visibility:hidden;pointer-events:none}
-#karamIntroVideo{width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:contrast(1.06) saturate(1.08);transition:opacity .65s ease,transform .65s ease}
-#karamIntroVideo.fade-out{opacity:0;transform:scale(1.16)}
+#karamIntroVideo{width:100%;height:100%;object-fit:cover;transform:scale(1.06);filter:contrast(1.06) saturate(1.08);transition:opacity .65s ease,transform .65s ease}
+#karamIntroVideo.fade-out{opacity:0;transform:scale(1.14)}
 .karam-intro-vignette{position:absolute;inset:0;background:radial-gradient(circle,transparent 48%,#05070ccc 100%);pointer-events:none}
 .karam-intro-brand{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle,#151e2c99,#05070cf2 75%);opacity:0;transform:scale(.92);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .karam-intro-brand.show{opacity:1;transform:scale(1)}
@@ -46,7 +46,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:25px;color:var
   <div class="karam-intro-brand" id="karamIntroBrand">
     <img data-logo-img alt="شعار KARAM CARS">
     <h1>KARAM CARS</h1>
-    <p>CAMRY HYBRID • DRIFT EDITION</p>
+    <p>YOUR JOURNEY. OUR DRIVE.</p>
   </div>
   <button type="button" id="karamSkipIntro">تخطي الانترو</button>
 </div>
@@ -95,7 +95,7 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const PHONE="9647504261022";
 const MAP_URL="https://maps.app.goo.gl/3qWqWhucJs1eKx1d9";
 const LOGO_URL="karam-logo.png";
-const INTRO_VIDEO_URL="PixVerse_Pixverse-v7-flash_Image_Text_480P_Cin.mp4";
+const INTRO_VIDEO_URL="video_1.mp4";
 let currentCars=[];
 const $=id=>document.getElementById(id);
 $("year").textContent=new Date().getFullYear();
@@ -170,12 +170,12 @@ init();
  }
  video.src=INTRO_VIDEO_URL;
  video.addEventListener("timeupdate",()=>{
-  if(video.duration && video.currentTime >= video.duration - 0.55)revealBrand();
+  if(video.duration && video.currentTime >= video.duration - 0.5)revealBrand();
  });
  video.addEventListener("ended",revealBrand);
- video.addEventListener("error",closeIntro);
+ video.addEventListener("error",revealBrand);
  skip.addEventListener("click",closeIntro);
- setTimeout(revealBrand,5600);
+ setTimeout(revealBrand,4400);
 })();
 </script>
 </body></html>
