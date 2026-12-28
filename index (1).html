@@ -24,34 +24,31 @@ main{min-height:65vh}.page{display:none;padding:25px 0 55px}.page.active{display
 footer{border-top:1px solid var(--line);text-align:center;padding:25px;color:var(--muted)}footer b{color:var(--gold)}
 @media(max-width:700px){.nav{justify-content:center}.about-grid,.location-grid{grid-template-columns:1fr}.hero{padding-top:42px}.section-head h2{font-size:24px}}@media(max-width:450px){nav{justify-content:center}nav a{padding:7px 9px;font-size:13px}.prices{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
 
-/* انترو دريفت KARAM CARS لمدة 6 ثوانٍ */
-#karam-intro{position:fixed;inset:0;z-index:999999;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#05070c;transition:opacity .7s ease,visibility .7s ease;cursor:pointer}
-#karam-intro.hide{opacity:0;visibility:hidden;pointer-events:none}
-#driftCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.karam-brand-overlay{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px;opacity:0;transform:translateY(18px) scale(.95);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.karam-brand-overlay.show{opacity:1;transform:translateY(0) scale(1)}
-.karam-logo-img{width:132px;height:132px;object-fit:contain;border-radius:20px;background:#f5d56e;padding:6px;filter:drop-shadow(0 0 26px #f2c94c88);margin-bottom:14px}
-.karam-logo-fallback{width:120px;height:120px;border-radius:22px;background:#f2c94c;color:#111;font-weight:900;display:none;align-items:center;justify-content:center;font-size:32px;margin-bottom:14px;box-shadow:0 0 28px #f2c94c66}
-.karam-brand-title{font-size:clamp(28px,6vw,48px);font-weight:900;letter-spacing:4px;color:#f5d56e;text-shadow:0 8px 30px #000}
-.karam-brand-sub{color:#dbe2ec;font-size:14px;margin-top:4px}
-.karam-intro-bar{position:absolute;bottom:0;left:0;right:0;height:4px;background:#ffffff1a;z-index:3}
-.karam-intro-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a66b,#ffe07d);animation:intro6s 6s linear forwards}
-.karam-skip-hint{position:absolute;bottom:18px;z-index:3;font-size:12px;color:#b8c2d1;background:#080b12b8;padding:5px 12px;border-radius:999px;border:1px solid #ffffff22}
-@keyframes intro6s{to{width:100%}}
+/* انترو الفيديو المدمج */
+#karam-video-intro{position:fixed;inset:0;z-index:999999;background:#05070c;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .75s ease,visibility .75s ease}
+#karam-video-intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#karamIntroVideo{width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:contrast(1.06) saturate(1.08);transition:opacity .65s ease,transform .65s ease}
+#karamIntroVideo.fade-out{opacity:0;transform:scale(1.16)}
+.karam-intro-vignette{position:absolute;inset:0;background:radial-gradient(circle,transparent 48%,#05070ccc 100%);pointer-events:none}
+.karam-intro-brand{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle,#151e2c99,#05070cf2 75%);opacity:0;transform:scale(.92);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.karam-intro-brand.show{opacity:1;transform:scale(1)}
+.karam-intro-brand img{width:128px;height:128px;object-fit:contain;border-radius:20px;background:#f5d56e;padding:6px;box-shadow:0 0 34px #c9a66b88;margin-bottom:14px}
+.karam-intro-brand h1{margin:0;font-size:clamp(32px,7vw,54px);letter-spacing:4px;color:#f5d56e;text-shadow:0 8px 28px #000}
+.karam-intro-brand p{margin:6px 0 0;color:#dbe2ec;font-size:14px;letter-spacing:2px}
+#karamSkipIntro{position:absolute;bottom:20px;z-index:4;background:#080b12c8;color:#f5f3ef;border:1px solid #ffffff30;border-radius:999px;padding:7px 16px;font-size:12px;backdrop-filter:blur(8px)}
 </style>
 </head>
 <body>
 
-<div id="karam-intro" role="dialog" aria-label="انترو KARAM CARS">
-  <canvas id="driftCanvas"></canvas>
-  <div class="karam-brand-overlay" id="karamOverlay">
-    <img id="karamLogoImg" class="karam-logo-img" data-logo-img alt="KARAM CARS Logo">
-    <div id="karamLogoFallback" class="karam-logo-fallback">KC</div>
-    <div class="karam-brand-title">KARAM CARS</div>
-    <div class="karam-brand-sub">CAMRY HYBRID 2025 • DRIFT EDITION</div>
+<div id="karam-video-intro" role="dialog" aria-label="انترو KARAM CARS">
+  <video id="karamIntroVideo" autoplay muted playsinline preload="auto"></video>
+  <div class="karam-intro-vignette"></div>
+  <div class="karam-intro-brand" id="karamIntroBrand">
+    <img data-logo-img alt="شعار KARAM CARS">
+    <h1>KARAM CARS</h1>
+    <p>CAMRY HYBRID • DRIFT EDITION</p>
   </div>
-  <div class="karam-skip-hint">اضغط لتخطي الانترو</div>
-  <div class="karam-intro-bar"><i></i></div>
+  <button type="button" id="karamSkipIntro">تخطي الانترو</button>
 </div>
 
 <header><div class="shell nav">
@@ -97,24 +94,15 @@ const SUPABASE_PUBLISHABLE_KEY="sb_publishable_8oG5ZG-gUSTuTUJR8JT6DQ_57mJ0AHg";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const PHONE="9647504261022";
 const MAP_URL="https://maps.app.goo.gl/3qWqWhucJs1eKx1d9";
-// ضع هنا رابط صورة اللوجو المرفوعة (مثلاً karam-logo.png أو رابط Supabase Storage)
 const LOGO_URL="karam-logo.png";
-
+const INTRO_VIDEO_URL="PixVerse_Pixverse-v7-flash_Image_Text_480P_Cin.mp4";
 let currentCars=[];
 const $=id=>document.getElementById(id);
 $("year").textContent=new Date().getFullYear();
-
 document.querySelectorAll("[data-logo-img]").forEach(img=>{
  img.src=LOGO_URL;
- img.onerror=()=>{
-  img.style.display="none";
-  if(img.id==="karamLogoImg"){
-   const fb=$("karamLogoFallback");
-   if(fb)fb.style.display="flex";
-  }
- };
+ img.onerror=()=>{img.style.display="none";};
 });
-
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll("nav [data-page]").forEach(a=>a.classList.toggle("active",a.dataset.page===name));window.scrollTo({top:0,behavior:"smooth"});}
 document.querySelectorAll("[data-page]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showPage(a.dataset.page);history.replaceState(null,"","#"+a.dataset.page);}));
@@ -164,37 +152,30 @@ async function init(){await loadCars();const {data}=await db.auth.getSession();i
 init();
 
 (function(){
- const intro=$("karam-intro"),canvas=$("driftCanvas"),overlay=$("karamOverlay");
- if(!intro||!canvas)return;
- const ctx=canvas.getContext("2d");
- let done=false,rafId=0;
- const start=performance.now(),duration=6000;
- const smoke=[];
- function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
- resize();addEventListener("resize",resize);
- function finish(){if(done)return;done=true;cancelAnimationFrame(rafId);removeEventListener("resize",resize);intro.classList.add("hide");setTimeout(()=>intro.remove(),750);}
- intro.addEventListener("click",finish);
- function draw(now){
-  const t=Math.min(1,(now-start)/duration);
-  const w=innerWidth,h=innerHeight,cx=w/2,cy=h*.56;
-  ctx.fillStyle="rgba(5,7,12,0.28)";ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle="#ffffff18";ctx.lineWidth=18;ctx.beginPath();ctx.ellipse(cx,cy,Math.min(w*.34,260),Math.min(h*.2,125),0,0,Math.PI*2);ctx.stroke();
-  const angle=t*Math.PI*3.4;
-  const rx=Math.min(w*.34,260),ry=Math.min(h*.2,125);
-  const x=cx+Math.cos(angle)*rx,y=cy+Math.sin(angle)*ry;
-  const driftAngle=angle+Math.PI/2+0.48;
-  for(let i=0;i<3;i++)smoke.push({x:x+(Math.random()-.5)*26,y:y+(Math.random()-.5)*14,r:8+Math.random()*14,a:.45});
-  for(let i=smoke.length-1;i>=0;i--){const s=smoke[i];s.r+=.8;s.a-=.014;if(s.a<=0){smoke.splice(i,1);continue;}ctx.fillStyle=`rgba(215,222,232,${s.a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}
-  ctx.save();ctx.translate(x,y);ctx.rotate(driftAngle);
-  ctx.fillStyle="#f5f3ef";ctx.beginPath();ctx.roundRect(-34,-15,68,30,9);ctx.fill();
-  ctx.fillStyle="#151d29";ctx.fillRect(-18,-10,30,20);
-  ctx.fillStyle="#ffe07d";ctx.fillRect(28,-11,6,7);ctx.fillRect(28,4,6,7);
-  ctx.restore();
-  if(t>=0.24)overlay.classList.add("show");
-  if(t>=1){finish();return;}
-  rafId=requestAnimationFrame(draw);
+ const intro=$("karam-video-intro"),video=$("karamIntroVideo"),brand=$("karamIntroBrand"),skip=$("karamSkipIntro");
+ if(!intro||!video)return;
+ let closed=false,brandShown=false;
+ function closeIntro(){
+  if(closed)return;
+  closed=true;
+  intro.classList.add("hide");
+  setTimeout(()=>intro.remove(),800);
  }
- rafId=requestAnimationFrame(draw);
+ function revealBrand(){
+  if(brandShown)return;
+  brandShown=true;
+  video.classList.add("fade-out");
+  brand.classList.add("show");
+  setTimeout(closeIntro,1500);
+ }
+ video.src=INTRO_VIDEO_URL;
+ video.addEventListener("timeupdate",()=>{
+  if(video.duration && video.currentTime >= video.duration - 0.55)revealBrand();
+ });
+ video.addEventListener("ended",revealBrand);
+ video.addEventListener("error",closeIntro);
+ skip.addEventListener("click",closeIntro);
+ setTimeout(revealBrand,5600);
 })();
 </script>
 </body></html>
