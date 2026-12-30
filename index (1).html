@@ -36,6 +36,11 @@ footer{border-top:1px solid var(--line);text-align:center;padding:25px;color:var
 .karam-intro-brand p{margin:6px 0 0;color:#dbe2ec;font-size:14px;letter-spacing:2px}
 .karam-intro-actions{position:absolute;bottom:20px;z-index:4;display:flex;gap:8px;align-items:center}
 #karamSkipIntro{background:#080b12c8;color:#f5f3ef;border:1px solid #ffffff30;border-radius:999px;padding:7px 16px;font-size:12px;backdrop-filter:blur(8px)}
+
+/* الحجز الإلكتروني والعقد */
+.booking-wrap{max-width:850px;margin:10px auto}.booking-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.booking-form .full{grid-column:1/-1}.booking-form label{margin-top:0}.booking-form button{grid-column:1/-1}
+#bookingMessage{padding:12px;border-radius:10px;margin-top:12px;display:none}.contract-paper{background:#f8f5ed;color:#201d18;border-radius:14px;padding:clamp(18px,4vw,34px);line-height:2}.contract-paper h2,.contract-paper h3{color:#5a4525}.signature-pad{width:100%;height:180px;background:#fff;border:2px dashed #9b8a6c;border-radius:10px;touch-action:none;display:block}.booking-admin{margin-top:22px}.booking-admin .admin-card{background:#101a28}.booking-status{font-size:12px;padding:3px 8px;border-radius:20px;background:#28394c}
+@media(max-width:600px){.booking-form{grid-template-columns:1fr}.booking-form .full{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -57,6 +62,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:25px;color:var
  <a class="logo" href="#cars" data-page="cars">KARAM CARS<small>CAR RENTAL</small></a>
  <nav>
   <a href="#cars" data-page="cars" class="active">السيارات والأسعار</a>
+  <a href="#booking" data-page="booking">الحجز الإلكتروني</a>
   <a href="#about" data-page="about">من نحن</a>
   <a href="#location" data-page="location">موقع المحل</a>
   <a href="#thanks" data-page="thanks">شكراً لكم</a>
@@ -69,7 +75,35 @@ footer{border-top:1px solid var(--line);text-align:center;padding:25px;color:var
  <div class="section-head"><div><h2>أسطول KARAM CARS</h2><p>اختيارات متنوعة لتجربة قيادة مريحة.</p></div><span class="eyebrow">20 CAR SLOTS</span></div>
  <div id="cars" class="grid"><div class="panel">جارٍ تحميل السيارات...</div></div>
 </section>
-<section class="page" id="page-about">
+
+<section class="page" id="page-booking">
+ <div class="section-head"><div><div class="eyebrow">ONLINE RESERVATION</div><h2>احجز سيارتك إلكترونياً</h2><p>أرسل طلب الحجز وسنراجعه ثم نرسل لك رابط العقد الإلكتروني عند الموافقة.</p></div></div>
+ <div class="panel booking-wrap">
+  <form id="bookingForm" class="booking-form">
+   <div class="full"><label>السيارة المطلوبة</label><select id="bookCar" required><option value="">اختر السيارة</option></select></div>
+   <div><label>الاسم الكامل</label><input id="bookName" required minlength="3" autocomplete="name" placeholder="اسمك الثلاثي"></div>
+   <div><label>رقم الهاتف</label><input id="bookPhone" required inputmode="tel" autocomplete="tel" placeholder="07xxxxxxxxx"></div>
+   <div><label>تاريخ الاستلام</label><input id="pickupDate" type="date" required></div>
+   <div><label>وقت الاستلام</label><input id="pickupTime" type="time" required value="10:00"></div>
+   <div><label>تاريخ الإرجاع</label><input id="returnDate" type="date" required></div>
+   <div><label>وقت الإرجاع</label><input id="returnTime" type="time" required value="10:00"></div>
+   <div class="full"><label>ملاحظات إضافية (اختياري)</label><input id="bookNotes" placeholder="أي تفاصيل ترغب بإضافتها"></div>
+   <button id="bookingSubmit" type="submit">إرسال طلب الحجز</button>
+  </form><div id="bookingMessage" role="status"></div>
+ </div>
+</section>
+<section class="page" id="page-contract">
+ <div class="section-head"><div><div class="eyebrow">DIGITAL RENTAL AGREEMENT</div><h2>عقد تأجير السيارة الإلكتروني</h2><p>راجع البيانات والشروط قبل التوقيع.</p></div></div>
+ <div class="panel booking-wrap"><div id="contractContent" class="contract-paper">جارٍ تحميل العقد...</div>
+  <div style="margin-top:18px"><label>الاسم الكامل للموقّع</label><input id="signerName" placeholder="اكتب اسمك الكامل">
+   <label>التوقيع داخل المربع</label><canvas id="signaturePad" class="signature-pad" width="1000" height="360"></canvas>
+   <div class="admin-actions"><button type="button" class="secondary" id="clearSignature">مسح التوقيع</button></div>
+   <label style="display:flex;align-items:center;gap:8px;color:var(--white)"><input id="contractConsent" type="checkbox" style="width:auto"> أقرّ بأنني قرأت الشروط والبيانات وأوافق عليها.</label>
+   <button id="signContractBtn" type="button">تأكيد التوقيع الإلكتروني</button><div id="contractMessage"></div>
+  </div>
+ </div>
+</section>
+\n<section class="page" id="page-about">
  <div class="section-head"><div><div class="eyebrow">ABOUT US</div><h2>مرحباً بكم في KARAM CARS</h2><p>وجهتكم لاختيار سيارة تناسب رحلتكم واحتياجاتكم.</p></div></div>
  <div class="about-grid"><div class="panel"><h2>نرحب بزيارتكم</h2><p>في KARAM CARS نحرص على تقديم تجربة تأجير واضحة وسهلة، من استعراض السيارات والأسعار إلى التواصل المباشر للاستفسار والحجز.</p><p>هدفنا أن تجدوا السيارة المناسبة وأن تبدأ رحلتكم براحة وثقة. يسعدنا استقبال استفساراتكم وخدمتكم.</p><div class="feature-list"><div class="feature"><b>اختيار واضح</b>عرض السيارات والأسعار اليومية والشهرية.</div><div class="feature"><b>تواصل مباشر</b>سهولة التواصل عبر واتساب.</div><div class="feature"><b>خيارات متعددة</b>مساحة لعرض عشرين سيارة.</div><div class="feature"><b>خدمة شخصية</b>نتابع استفساراتكم وطلباتكم.</div></div></div><div class="about-art"><div><strong>KARAM<br>CARS</strong><p>YOUR JOURNEY. OUR DRIVE.</p></div></div></div>
 </section>
@@ -82,14 +116,14 @@ footer{border-top:1px solid var(--line);text-align:center;padding:25px;color:var
 <section class="admin hidden" id="admin">
  <h2>لوحة إدارة KARAM CARS</h2>
  <div id="loginBox"><p style="color:var(--muted)">سجّل الدخول ببريدك وكلمة مرور حساب الإدارة الحالي.</p><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password"><div class="admin-actions"><button id="loginBtn">تسجيل الدخول</button><button class="secondary" id="closeAdmin">إغلاق</button></div></div>
- <div id="manageBox" class="hidden"><div class="notice">هذه اللوحة خاصة بحساب الإدارة. يمكنك تعديل بيانات السيارات وأسعارها اليومية والشهرية وصورها وحالتها. لا يستطيع زوار الموقع تعديل الأسعار.</div><div class="admin-actions"><button class="secondary" id="logoutBtn">تسجيل الخروج</button><button id="refreshBtn">تحديث القائمة</button></div><div id="editorList"></div></div>
+ <div id="manageBox" class="hidden"><div class="notice">هذه اللوحة خاصة بحساب الإدارة. يمكنك تعديل بيانات السيارات وأسعارها اليومية والشهرية وصورها وحالتها. لا يستطيع زوار الموقع تعديل الأسعار.</div><div class="admin-actions"><button class="secondary" id="logoutBtn">تسجيل الخروج</button><button id="refreshBtn">تحديث السيارات</button><button class="secondary" id="refreshBookingsBtn">طلبات الحجز</button></div><div id="editorList"></div><div class="booking-admin"><h3>إدارة طلبات الحجز والعقود</h3><div id="bookingAdminList">اضغط «طلبات الحجز» لعرض الطلبات.</div></div></div>
 </section>
 </main>
 <footer>© <span id="year"></span> <b>KARAM CARS</b> — جميع الحقوق محفوظة</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL="https://nqmubradoumnzhoapacg.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_8oG5ZG-gUSTuTUJR8JT6DQ_57mJ0AHg";
+const SUPABASE_URL="https://cnhhokhwdnytnptuijas.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_njQnJ9GXCPQFa0Ts2wuYSw_a8n5z_zy";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const PHONE="9647504261022";
 const MAP_URL="https://maps.app.goo.gl/3qWqWhucJs1eKx1d9";
