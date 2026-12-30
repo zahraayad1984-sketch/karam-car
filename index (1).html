@@ -177,8 +177,8 @@ $("loginBtn").onclick=async()=>{const {error}=await db.auth.signInWithPassword({
 $("logoutBtn").onclick=async()=>{await db.auth.signOut();$("manageBox").classList.add("hidden");$("loginBox").classList.remove("hidden");};
 $("refreshBtn").onclick=refreshAdmin;
 async function init(){await loadCars();const {data}=await db.auth.getSession();if(data.session){$("loginBox").classList.add("hidden");$("manageBox").classList.remove("hidden");await refreshAdmin();}}
-init();
-
+init().then(()=>fillBookingCars());
+if(new URLSearchParams(location.search).has("contract")){loadContract();initSignature();}
 
 function fillBookingCars(){const s=$("bookCar");if(!s)return;s.innerHTML='<option value="">اختر السيارة</option>'+currentCars.filter(x=>x.name&&x.status==="available").map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");}
 function showBookingMsg(t,ok){const e=$("bookingMessage");e.style.display="block";e.style.background=ok?"#123b30":"#49252c";e.textContent=t;}
